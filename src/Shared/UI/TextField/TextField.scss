@@ -1,0 +1,49 @@
+.ui-field--text {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.ui-field--text > span b {
+  color: var(--color-danger);
+}
+.ui-field--text input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 var(--space-control-x);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-input);
+  color: var(--color-text);
+  font: inherit;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.ui-field--text:hover:not(.is-disabled) input {
+  border-color: var(--color-control-hover-border);
+}
+.ui-field--text input:focus {
+  border-color: rgba(190, 199, 224, 0.42);
+  box-shadow: 0 0 0 3px var(--color-focus-glow);
+}
+.ui-field--text input:focus-visible {
+  outline: none;
+}
+.ui-field--text input::placeholder,
+.ui-field--text small {
+  color: var(--color-placeholder);
+}
+.ui-field--text.is-disabled {
+  color: var(--color-disabled);
+  cursor: not-allowed;
+}
+.ui-field--text.is-disabled input {
+  border-color: var(--color-border);
+  background: var(--color-page);
+  color: var(--color-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}

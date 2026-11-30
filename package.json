@@ -1,5 +1,5 @@
 {
-  "name": "fsd-react-ts-template",
+  "name": "JapanCarPartWeb",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -13,6 +13,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "lucide-react": "^1.84.0",
     "mobx": "^7.1.8",
     "mobx-react-lite": "^5.1.4",
     "react": "^19.3.1",
