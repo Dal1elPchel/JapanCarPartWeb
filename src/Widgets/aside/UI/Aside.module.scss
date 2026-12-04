@@ -1,8 +1,8 @@
-.filters-sidebar {
+.filtersSidebar {
   width: var(--sidebar-width);
 }
 
-.filters-sidebar__panel {
+.filtersSidebarPanel {
   display: grid;
   gap: var(--space-4);
   padding: var(--space-4);
@@ -11,19 +11,19 @@
   background: linear-gradient(145deg, var(--color-surface), var(--color-surface-end));
 }
 
-.filters-sidebar__section {
+.filtersSidebarSection {
   display: grid;
   gap: var(--space-3);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--color-border);
 }
 
-.filters-sidebar__section--last {
+.filtersSidebarSectionLast {
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-.filters-sidebar__title {
+.filtersSidebarTitle {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -32,7 +32,7 @@
   font-weight: 600;
 }
 
-.filters-sidebar__title svg {
+.filtersSidebarTitle svg {
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
@@ -40,32 +40,41 @@
   stroke-width: 1.8;
 }
 
-.filters-sidebar__fields,
-.filters-sidebar__categories {
+.filtersSidebarFields,
+.filtersSidebarCategories {
   display: grid;
   gap: var(--space-3);
 }
 
-.filters-sidebar__price-fields {
+.filtersSidebarPriceFields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
-.filters-sidebar__price-fields .ui-field--text {
+.filtersSidebarPriceFields :global(.ui-field--text) {
   gap: var(--space-1);
 }
 
-.filters-sidebar__range {
+.filtersSidebarRange {
   position: relative;
   height: var(--space-4);
   border-radius: var(--radius-xl);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 100% 3px;
 }
 
-.filters-sidebar__range input {
+.filtersSidebarRange::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 3px;
+  border-radius: var(--radius-xl);
+  background: var(--color-accent);
+  content: '';
+  transform: translateY(-50%);
+}
+
+.filtersSidebarRange input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -76,17 +85,17 @@
   pointer-events: none;
 }
 
-.filters-sidebar__range input::-webkit-slider-runnable-track {
+.filtersSidebarRange input::-webkit-slider-runnable-track {
   height: 3px;
   background: transparent;
 }
 
-.filters-sidebar__range input::-moz-range-track {
+.filtersSidebarRange input::-moz-range-track {
   height: 3px;
   background: transparent;
 }
 
-.filters-sidebar__range input::-webkit-slider-thumb {
+.filtersSidebarRange input::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   margin-top: -5.5px;
@@ -98,7 +107,7 @@
   pointer-events: auto;
 }
 
-.filters-sidebar__range input::-moz-range-thumb {
+.filtersSidebarRange input::-moz-range-thumb {
   width: 10px;
   height: 10px;
   border: 2px solid var(--color-text);
@@ -108,22 +117,22 @@
   pointer-events: auto;
 }
 
-.filters-sidebar__range input:active::-webkit-slider-thumb,
-.filters-sidebar__range input:active::-moz-range-thumb {
+.filtersSidebarRange input:active::-webkit-slider-thumb,
+.filtersSidebarRange input:active::-moz-range-thumb {
   cursor: grabbing;
 }
 
-.filters-sidebar__range input:focus-visible {
+.filtersSidebarRange input:focus-visible {
   outline: none;
 }
 
-.filters-sidebar__range input:focus-visible::-webkit-slider-thumb,
-.filters-sidebar__range input:focus-visible::-moz-range-thumb {
+.filtersSidebarRange input:focus-visible::-webkit-slider-thumb,
+.filtersSidebarRange input:focus-visible::-moz-range-thumb {
   box-shadow: 0 0 0 3px var(--color-focus-glow);
 }
 
 @media (max-width: 760px) {
-  .filters-sidebar {
+  .filtersSidebar {
     width: 100%;
   }
 }

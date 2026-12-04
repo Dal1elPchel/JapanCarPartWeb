@@ -9,7 +9,7 @@
 
 .app-header__inner {
   display: flex;
-  min-height: 76px;
+  min-height: var(--header-height);
   align-items: center;
   gap: clamp(var(--space-4), 3vw, var(--space-8));
   max-width: 1440px;

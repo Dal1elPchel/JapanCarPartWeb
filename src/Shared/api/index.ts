@@ -1,2 +1,1 @@
-export type { DeleteOptions, QueryParams, RequestOptions } from './HttpClient.ts';
-export { HttpClient, HttpError } from './HttpClient.ts';
+export { default as HttpClient } from './HttpClient.ts';

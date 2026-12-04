@@ -1,0 +1,11 @@
+.order-page {
+  max-width: var(--content-width);
+  min-height: calc(100vh - var(--header-height));
+  margin: 0 auto;
+  padding: var(--space-8) clamp(var(--space-4), 3vw, var(--space-8));
+}
+
+.order-page h1 {
+  color: var(--color-text);
+  font-size: 24px;
+}

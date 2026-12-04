@@ -1,6 +1,7 @@
 import './Header.scss';
 
 import { Heart, Settings, ShoppingCart } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 import { IconCounter, SearchInput } from '../../../Shared/UI/index.ts';
 import { NavItem } from '../NavItem/index.ts';
@@ -17,7 +18,7 @@ interface HeaderProps {
 }
 
 const Header = ({
-  activeNav = 'home',
+  activeNav,
   cartCount,
   favoritesActive = false,
   onHomeClick,
@@ -29,10 +30,10 @@ const Header = ({
   return (
     <header className="app-header">
       <div className="app-header__inner">
-        <a className="app-header__brand" href="/" aria-label="RigthWheel — главная">
+        <Link className="app-header__brand" to="/" aria-label="RigthWheel — главная">
           <Settings aria-hidden="true" />
           <span>RigthWheel</span>
-        </a>
+        </Link>
 
         <nav className="app-header__navigation" aria-label="Основная навигация">
           <NavItem active={activeNav === 'home'} onClick={onHomeClick}>

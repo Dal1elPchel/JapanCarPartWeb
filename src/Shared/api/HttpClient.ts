@@ -1,116 +1,56 @@
-export type QueryParams = Record<string, string | number | boolean | null | undefined>;
+export default class HttpClient {
+  static baseUrl = 'https://rightwheel-production.up.railway.app/';
 
-export interface RequestOptions extends Omit<RequestInit, 'body' | 'method'> {
-  query?: QueryParams;
-}
+  private static async request<T>(url: string, options?: RequestInit): Promise<T> {
+    const response = await fetch(url, options);
 
-export interface DeleteOptions<TBody = unknown> extends RequestOptions {
-  body?: TBody;
-}
-
-export class HttpError extends Error {
-  public readonly status: number;
-  public readonly responseBody: string;
-
-  constructor(message: string, status: number, responseBody: string) {
-    super(message);
-    this.name = 'HttpError';
-    this.status = status;
-    this.responseBody = responseBody;
-  }
-}
-
-export class HttpClient {
-  #baseUrl: string;
-  #defaultHeaders: HeadersInit;
-
-  constructor(baseUrl: string, defaultHeaders: HeadersInit = {}) {
-    this.#baseUrl = baseUrl.replace(/\/+$/, '');
-    this.#defaultHeaders = defaultHeaders;
-  }
-
-  get<TResponse>(path: string, options: RequestOptions = {}): Promise<TResponse> {
-    return this.#request<TResponse>('GET', path, undefined, options);
-  }
-
-  post<TResponse, TBody = unknown>(
-    path: string,
-    body: TBody,
-    options: RequestOptions = {},
-  ): Promise<TResponse> {
-    return this.#request<TResponse>('POST', path, body, options);
-  }
-
-  put<TResponse, TBody = unknown>(
-    path: string,
-    body: TBody,
-    options: RequestOptions = {},
-  ): Promise<TResponse> {
-    return this.#request<TResponse>('PUT', path, body, options);
-  }
-
-  delete<TResponse, TBody = unknown>(
-    path: string,
-    options: DeleteOptions<TBody> = {},
-  ): Promise<TResponse> {
-    const { body, ...requestOptions } = options;
-    return this.#request<TResponse>('DELETE', path, body, requestOptions);
-  }
-
-  async #request<TResponse, TBody = unknown>(
-    method: string,
-    path: string,
-    body: TBody | undefined,
-    options: RequestOptions,
-  ): Promise<TResponse> {
-    const { query, ...fetchOptions } = options;
-    const url = this.#createUrl(path, query);
-    const headers = new Headers(this.#defaultHeaders);
-
-    new Headers(options.headers).forEach((value, key) => headers.set(key, value));
-    headers.set('Accept', headers.get('Accept') ?? 'application/json');
-
-    const hasBody = body !== undefined;
-    if (hasBody && !headers.has('Content-Type')) {
-      headers.set('Content-Type', 'application/json');
-    }
-
-    const response = await fetch(url, {
-      ...fetchOptions,
-      method,
-      headers,
-      body: hasBody ? JSON.stringify(body) : undefined,
-    });
-
-    const responseBody = await response.text();
     if (!response.ok) {
-      throw new HttpError(
-        `HTTP ${response.status}: ${response.statusText}`,
-        response.status,
-        responseBody,
-      );
+      throw new Error(`HTTP Error: ${response.status}`);
     }
 
-    if (!responseBody) {
-      return undefined as TResponse;
+    if (response.status === 204) {
+      return undefined as T;
     }
 
-    return JSON.parse(responseBody) as TResponse;
+    return response.json() as Promise<T>;
   }
 
-  #createUrl(path: string, query?: QueryParams): string {
-    const normalizedPath = path.replace(/^\/+/, '');
-    const url = new URL(
-      `${this.#baseUrl}/${normalizedPath}`,
-      typeof window === 'undefined' ? undefined : window.location.origin,
-    );
+  static get<T = unknown>(
+    endPoint: string,
+    params?: Record<string, string | number | boolean>,
+  ): Promise<T> {
+    const query = params
+      ? `?${new URLSearchParams(
+          Object.entries(params).map(([key, value]) => [key, String(value)]),
+        )}`
+      : '';
 
-    for (const [key, value] of Object.entries(query ?? {})) {
-      if (value !== undefined && value !== null) {
-        url.searchParams.set(key, String(value));
-      }
-    }
+    return this.request<T>(`${this.url(endPoint)}${query}`);
+  }
 
-    return url.toString();
+  static post<T = unknown>(endPoint: string, body: object): Promise<T> {
+    return this.request<T>(this.url(endPoint), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  }
+
+  static put<T = unknown>(endPoint: string, body: object): Promise<T> {
+    return this.request<T>(this.url(endPoint), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  }
+
+  static delete<T = unknown>(endPoint: string): Promise<T> {
+    return this.request<T>(this.url(endPoint), {
+      method: 'DELETE',
+    });
+  }
+
+  private static url(endPoint: string): string {
+    return `${this.baseUrl.replace(/\/+$/, '')}/${endPoint.replace(/^\/+/, '')}`;
   }
 }
