@@ -9,9 +9,10 @@ interface HeaderProps {
   activeNav?: 'home' | 'contacts';
   cartCount?: number;
   favoritesActive?: boolean;
+  searchName: string;
   onHomeClick?: () => void;
   onContactsClick?: () => void;
-  onSearch?: (value: string) => void;
+  onSearchChange: (value: string) => void;
   onFavoritesClick?: () => void;
   onCartClick?: () => void;
 }
@@ -20,9 +21,10 @@ const Header = ({
   activeNav,
   cartCount,
   favoritesActive = false,
+  searchName,
   onHomeClick,
   onContactsClick,
-  onSearch,
+  onSearchChange,
   onFavoritesClick,
   onCartClick,
 }: HeaderProps) => {
@@ -45,8 +47,9 @@ const Header = ({
 
         <SearchInput
           className={styles.appHeaderSearch}
-          placeholder="Поиск по названию, артикулу..."
-          onSearch={onSearch}
+          placeholder="Поиск по названию..."
+          value={searchName}
+          onChange={(event) => onSearchChange(event.currentTarget.value)}
         />
 
         <div className={styles.appHeaderActions}>

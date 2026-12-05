@@ -1,13 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import {
-  CarFront,
-  ChevronDown,
-  CircleDollarSign,
-  PackageCheck,
-  RotateCcw,
-  Shapes,
-} from 'lucide-react';
+import { useShallow } from 'zustand/react/shallow';
+import { CarFront, ChevronDown, CircleDollarSign, RotateCcw, Shapes } from 'lucide-react';
 
 import { Button, Checkbox, Select, TextField } from '@/Shared/UI/index.ts';
 import { useCarList, useCategoryList } from '../model/filterQueries.ts';
@@ -18,7 +12,20 @@ import styles from './Aside.module.scss';
 
 const Aside = () => {
   const [isCategoriesExpanded, setIsCategoriesExpanded] = useState(true);
-  const filters = useFilterStore();
+  const filters = useFilterStore(
+    useShallow((state) => ({
+      selectedBrand: state.selectedBrand,
+      selectedModel: state.selectedModel,
+      selectedCategories: state.selectedCategories,
+      price: state.price,
+      setSelectedBrand: state.setSelectedBrand,
+      setSelectedModel: state.setSelectedModel,
+      setSelectedCategories: state.setSelectedCategories,
+      clearCategories: state.clearCategories,
+      setPrice: state.setPrice,
+      resetFilters: state.resetFilters,
+    })),
+  );
   const carQuery = useCarList();
   const categoryQuery = useCategoryList();
   const vehicles = carQuery.data ?? [];
@@ -41,8 +48,7 @@ const Aside = () => {
     filters.selectedModel !== '' ||
     filters.selectedCategories.length > 0 ||
     filters.price.min > 0 ||
-    filters.price.max < MAX_PRICE ||
-    filters.inStock;
+    filters.price.max < MAX_PRICE;
 
   const renderCategory = (category: Category): ReactNode => {
     const subcategories = categories.filter((item) => item.parentCategoryId === category.id);
@@ -253,18 +259,6 @@ const Aside = () => {
               onChange={(event) => updateMaxPrice(Number(event.target.value))}
             />
           </div>
-        </section>
-
-        <section className={`${styles.filtersSidebarSection} ${styles.filtersSidebarSectionLast}`}>
-          <h2 className={styles.filtersSidebarTitle}>
-            <PackageCheck aria-hidden="true" />
-            Наличие
-          </h2>
-          <Checkbox
-            label="В наличии"
-            checked={filters.inStock}
-            onChange={(event) => filters.setInStock(event.target.checked)}
-          />
         </section>
 
         <Button

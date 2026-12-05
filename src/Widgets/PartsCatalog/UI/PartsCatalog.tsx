@@ -1,12 +1,35 @@
-import { useState } from 'react';
-
 import { ProductTable } from '@/Features/ProductTable/index.ts';
+import type { Product } from '@/Entities/Product/index.ts';
 import { SearchInput, Select } from '@/Shared/UI/index.ts';
 import styles from './PartsCatalog.module.scss';
 
-const PartsCatalog = () => {
-  const [pageSize, setPageSize] = useState(20);
+interface PartsCatalogProps {
+  products: Product[];
+  currentPage: number;
+  pageSize: number;
+  pageCount: number;
+  isLoading: boolean;
+  isError: boolean;
+  searchName: string;
+  onPageChange: (page: number) => void;
+  onPageSizeChange: (pageSize: number) => void;
+  onSearchChange: (search: string) => void;
+  onScrollToTop: () => void;
+}
 
+const PartsCatalog = ({
+  products,
+  currentPage,
+  pageSize,
+  pageCount,
+  isLoading,
+  isError,
+  searchName,
+  onPageChange,
+  onPageSizeChange,
+  onSearchChange,
+  onScrollToTop,
+}: PartsCatalogProps) => {
   return (
     <section className={styles.partsCatalog} aria-labelledby="parts-catalog-title">
       <div className={styles.partsCatalogToolbar}>
@@ -15,7 +38,9 @@ const PartsCatalog = () => {
         <div className={styles.partsCatalogControls}>
           <SearchInput
             className={styles.partsCatalogSearch}
-            placeholder="Поиск по названию, артикулу..."
+            placeholder="Поиск по названию..."
+            value={searchName}
+            onChange={(event) => onSearchChange(event.currentTarget.value)}
           />
 
           <div className={styles.partsCatalogPageSize}>
@@ -24,7 +49,7 @@ const PartsCatalog = () => {
               className={styles.partsCatalogSelect}
               aria-label="Карточек на странице"
               value={String(pageSize)}
-              onChange={(event) => setPageSize(Number(event.target.value))}
+              onChange={(event) => onPageSizeChange(Number(event.target.value))}
               options={[
                 { value: '20', label: '20' },
                 { value: '30', label: '30' },
@@ -37,7 +62,15 @@ const PartsCatalog = () => {
       </div>
 
       <div className={styles.partsCatalogContent}>
-        <ProductTable pageSize={pageSize} />
+        <ProductTable
+          products={products}
+          currentPage={currentPage}
+          pageCount={pageCount}
+          isLoading={isLoading}
+          isError={isError}
+          onPageChange={onPageChange}
+          onScrollToTop={onScrollToTop}
+        />
       </div>
     </section>
   );

@@ -4,25 +4,27 @@ import type { FilterData, PriceRange } from './types.ts';
 import { MAX_PRICE } from './types.ts';
 
 interface FilterStore extends FilterData {
+  setSearchName: (searchName: string) => void;
   setSelectedBrand: (brand: string) => void;
   setSelectedModel: (model: string) => void;
   setSelectedCategories: (categoryIds: number[]) => void;
   clearCategories: () => void;
   setPrice: (price: PriceRange) => void;
-  setInStock: (inStock: boolean) => void;
   resetFilters: () => void;
 }
 
 const initialFilterData: FilterData = {
+  searchName: '',
   selectedBrand: '',
   selectedModel: '',
   selectedCategories: [],
   price: { min: 0, max: MAX_PRICE },
-  inStock: false,
 };
 
 export const useFilterStore = create<FilterStore>((set) => ({
   ...initialFilterData,
+
+  setSearchName: (searchName) => set({ searchName }),
 
   setSelectedBrand: (brand) => {
     set({ selectedBrand: brand, selectedModel: '' });
@@ -45,8 +47,6 @@ export const useFilterStore = create<FilterStore>((set) => ({
     const max = Math.min(MAX_PRICE, Math.max(price.max, min));
     set({ price: { min, max } });
   },
-
-  setInStock: (inStock) => set({ inStock }),
 
   resetFilters: () => set({ ...initialFilterData, selectedCategories: [] }),
 }));

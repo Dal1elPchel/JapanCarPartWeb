@@ -17,11 +17,11 @@ export interface PriceRange {
 }
 
 export interface FilterData {
+  searchName: string;
   selectedBrand: string;
   selectedModel: string;
   selectedCategories: number[];
   price: PriceRange;
-  inStock: boolean;
 }
 
 export const MAX_PRICE = 300000;

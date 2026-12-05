@@ -8,6 +8,12 @@
   gap: var(--space-3);
 }
 
+.productTableMessage {
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
 .productTablePagination {
   display: flex;
   align-items: center;

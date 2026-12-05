@@ -1,33 +1,37 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { ProductTableCard } from '@/Entities/Product/index.ts';
-import { productsMock } from '@/Entities/Product/mocks.ts';
+import { ProductTableCard, type Product } from '@/Entities/Product/index.ts';
 import { Button } from '@/Shared/UI/index.ts';
 import styles from './ProductTable.module.scss';
 
 interface ProductTableProps {
-  pageSize: number;
+  products: Product[];
+  currentPage: number;
+  pageCount: number;
+  isLoading: boolean;
+  isError: boolean;
+  onPageChange: (page: number) => void;
+  onScrollToTop: () => void;
 }
 
-const ProductTable = ({ pageSize }: ProductTableProps) => {
-  const [currentPage, setCurrentPage] = useState(1);
+const ProductTable = ({
+  products,
+  currentPage,
+  pageCount,
+  isLoading,
+  isError,
+  onPageChange,
+  onScrollToTop,
+}: ProductTableProps) => {
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const itemsPerPage = Math.max(1, pageSize);
-  const pageCount = Math.ceil(productsMock.length / itemsPerPage);
   const activePage = Math.min(currentPage, Math.max(pageCount, 1));
-  const firstProductIndex = (activePage - 1) * itemsPerPage;
-  const visibleProducts = productsMock.slice(firstProductIndex, firstProductIndex + itemsPerPage);
-  const firstVisiblePage = Math.max(1, Math.min(activePage - 2, pageCount - 4));
-  const lastVisiblePage = Math.min(pageCount, firstVisiblePage + 4);
+  const firstVisiblePage = Math.max(1, Math.min(activePage - 3, pageCount - 7));
+  const lastVisiblePage = Math.min(pageCount, firstVisiblePage + 7);
   const pageNumbers = Array.from(
     { length: lastVisiblePage - firstVisiblePage + 1 },
     (_, index) => firstVisiblePage + index,
   );
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [pageSize]);
 
   useEffect(() => {
     const updateScrollButtonVisibility = () => {
@@ -40,26 +44,33 @@ const ProductTable = ({ pageSize }: ProductTableProps) => {
     return () => window.removeEventListener('scroll', updateScrollButtonVisibility);
   }, []);
 
-  const scrollToTop = () => {
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 'auto'
-      : 'smooth';
-
-    window.scrollTo({ top: 0, behavior });
-  };
-
-  const changePage = (page: number) => {
-    setCurrentPage(page);
-    scrollToTop();
-  };
-
   return (
     <section className={styles.productTable} aria-label="Карточки запчастей и пагинация">
-      <div key={activePage} className={styles.productTableGrid}>
-        {visibleProducts.map((product) => (
-          <ProductTableCard key={product.id} product={product} />
-        ))}
-      </div>
+      {isLoading && (
+        <p className={styles.productTableMessage} role="status">
+          Загружаем товары...
+        </p>
+      )}
+
+      {isError && (
+        <p className={styles.productTableMessage} role="alert">
+          Не удалось загрузить товары. Попробуйте обновить страницу.
+        </p>
+      )}
+
+      {!isLoading && !isError && products.length === 0 && (
+        <p className={styles.productTableMessage} role="status">
+          Товары не найдены.
+        </p>
+      )}
+
+      {!isLoading && !isError && products.length > 0 && (
+        <div key={activePage} className={styles.productTableGrid}>
+          {products.map((product) => (
+            <ProductTableCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
 
       {pageCount > 0 && (
         <nav className={styles.productTablePagination} aria-label="Страницы каталога">
@@ -69,7 +80,7 @@ const ProductTable = ({ pageSize }: ProductTableProps) => {
             aria-label="Предыдущая страница"
             disabled={activePage === 1}
             icon={<ChevronLeft aria-hidden="true" />}
-            onClick={() => changePage(Math.max(1, activePage - 1))}
+            onClick={() => onPageChange(Math.max(1, activePage - 1))}
           >
             {''}
           </Button>
@@ -82,7 +93,7 @@ const ProductTable = ({ pageSize }: ProductTableProps) => {
               type="button"
               aria-label={`Страница ${page}`}
               aria-current={activePage === page ? 'page' : undefined}
-              onClick={() => changePage(page)}
+              onClick={() => onPageChange(page)}
             >
               {page}
             </Button>
@@ -92,9 +103,9 @@ const ProductTable = ({ pageSize }: ProductTableProps) => {
             className={styles.productTablePageButton}
             type="button"
             aria-label="Следующая страница"
-            disabled={activePage === pageCount}
+            disabled={activePage >= pageCount}
             icon={<ChevronRight aria-hidden="true" />}
-            onClick={() => changePage(Math.min(pageCount, activePage + 1))}
+            onClick={() => onPageChange(Math.min(pageCount, activePage + 1))}
           >
             {''}
           </Button>
@@ -111,7 +122,7 @@ const ProductTable = ({ pageSize }: ProductTableProps) => {
         aria-hidden={!showScrollTop}
         tabIndex={showScrollTop ? 0 : -1}
         icon={<ArrowUp aria-hidden="true" />}
-        onClick={scrollToTop}
+        onClick={onScrollToTop}
       >
         {''}
       </Button>

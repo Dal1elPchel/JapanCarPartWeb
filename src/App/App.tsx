@@ -6,12 +6,15 @@ import { HomePage } from '@/Pages/HomePage/index.ts';
 import { OrderPage } from '@/Pages/OrderPage/index.ts';
 import { ProductPage } from '@/Pages/ProductPage/index.ts';
 import { Header } from '@/Widgets/Header/index.ts';
+import { useFilterStore } from '@/Widgets/aside/model/filterStore.ts';
 import styles from './App.module.scss';
 import useServerHealth from './useServerHealth.ts';
 
 const App = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const searchName = useFilterStore((state) => state.searchName);
+  const setSearchName = useFilterStore((state) => state.setSearchName);
   const { data, isError, isPending } = useServerHealth();
 
   if (isPending) {
@@ -40,6 +43,8 @@ const App = () => {
     <>
       <Header
         activeNav={pathname === '/' ? 'home' : undefined}
+        searchName={searchName}
+        onSearchChange={setSearchName}
         onHomeClick={() => navigate('/')}
         onCartClick={() => navigate('/cart')}
       />
