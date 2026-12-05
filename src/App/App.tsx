@@ -1,11 +1,11 @@
 import { LoaderCircle, ServerCrash } from 'lucide-react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 
-import { CartPage } from '../Pages/CartPage/index.ts';
-import { HomePage } from '../Pages/HomePage/index.ts';
-import { OrderPage } from '../Pages/OrderPage/index.ts';
-import { ProductPage } from '../Pages/ProductPage/index.ts';
-import { Header } from '../Widgets/Header/index.ts';
+import { CartPage } from '@/Pages/CartPage/index.ts';
+import { HomePage } from '@/Pages/HomePage/index.ts';
+import { OrderPage } from '@/Pages/OrderPage/index.ts';
+import { ProductPage } from '@/Pages/ProductPage/index.ts';
+import { Header } from '@/Widgets/Header/index.ts';
 import styles from './App.module.scss';
 import useServerHealth from './useServerHealth.ts';
 

@@ -1,6 +1,5 @@
-import './QuantityControl.scss';
-
 import { Minus, Plus } from 'lucide-react';
+import styles from './QuantityControl.module.scss';
 
 interface QuantityControlProps {
   value: number;
@@ -19,7 +18,7 @@ const QuantityControl = ({
 }: QuantityControlProps) => {
   return (
     <div
-      className={`ui-quantity${disabled ? ' is-disabled' : ''}`}
+      className={`${styles.quantity} ${disabled ? styles.disabled : ''}`}
       aria-label="Количество"
       aria-disabled={disabled}
     >

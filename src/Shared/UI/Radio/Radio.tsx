@@ -1,6 +1,5 @@
-import './Radio.scss';
-
 import type { InputHTMLAttributes, ReactNode } from 'react';
+import styles from './Radio.module.scss';
 
 interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   label: ReactNode;
@@ -9,9 +8,9 @@ interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 
 const Radio = ({ label, name, ...props }: RadioProps) => {
   return (
-    <label className={`ui-choice ui-choice--radio${props.disabled ? ' is-disabled' : ''}`}>
+    <label className={`${styles.choice} ${props.disabled ? styles.disabled : ''}`}>
       <input type="radio" name={name} {...props} />
-      <span className="ui-choice__mark" />
+      <span className={styles.mark} />
       {label}
     </label>
   );

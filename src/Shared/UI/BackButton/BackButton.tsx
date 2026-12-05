@@ -1,7 +1,6 @@
-import './BackButton.scss';
-
 import { ArrowLeft } from 'lucide-react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import styles from './BackButton.module.scss';
 
 interface BackButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
@@ -9,7 +8,7 @@ interface BackButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const BackButton = ({ children = 'Назад', className = '', ...props }: BackButtonProps) => {
   return (
-    <button type="button" className={`ui-back ${className}`} {...props}>
+    <button type="button" className={`${styles.backButton} ${className}`} {...props}>
       <ArrowLeft aria-hidden="true" />
       {children}
     </button>

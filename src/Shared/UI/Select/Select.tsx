@@ -1,7 +1,6 @@
-import './Select.scss';
-
 import { ChevronDown } from 'lucide-react';
 import type { SelectHTMLAttributes } from 'react';
+import styles from './Select.module.scss';
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
@@ -9,9 +8,17 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   options: { value: string; label: string }[];
 }
 
-const Select = ({ label, options, emptyOptionLabel = 'Не выбран', ...props }: SelectProps) => {
+const Select = ({
+  label,
+  options,
+  emptyOptionLabel = 'Не выбран',
+  className = '',
+  ...props
+}: SelectProps) => {
   return (
-    <label className={`ui-field--select${props.disabled ? ' is-disabled' : ''}`}>
+    <label
+      className={`${styles.selectField} ${props.disabled ? styles.disabled : ''} ${className}`}
+    >
       {label && <span>{label}</span>}
       <select {...props}>
         <option value="">{emptyOptionLabel}</option>
@@ -21,7 +28,7 @@ const Select = ({ label, options, emptyOptionLabel = 'Не выбран', ...pro
           </option>
         ))}
       </select>
-      <ChevronDown className="ui-field--select__icon" aria-hidden="true" />
+      <ChevronDown className={styles.selectIcon} aria-hidden="true" />
     </label>
   );
 };

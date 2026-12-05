@@ -1,11 +1,11 @@
-import './HomePage.scss';
+import styles from './HomePage.module.scss';
 
-import { Aside } from '../../../Widgets/aside/index.ts';
-import { PartsCatalog } from '../../../Widgets/PartsCatalog/index.ts';
+import { Aside } from '@/Widgets/aside/index.ts';
+import { PartsCatalog } from '@/Widgets/PartsCatalog/index.ts';
 
 const HomePage = () => {
   return (
-    <main className="home-page">
+    <main className={styles.homePage}>
       <Aside />
       <PartsCatalog />
     </main>

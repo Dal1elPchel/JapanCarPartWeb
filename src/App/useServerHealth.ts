@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { HttpClient } from '../Shared/api/index.ts';
+import { HttpClient } from '@/Shared/api/index.ts';
 
 interface HealthResponse {
   status: string;

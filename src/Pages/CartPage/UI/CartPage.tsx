@@ -1,8 +1,8 @@
-import './CartPage.scss';
+import styles from './CartPage.module.scss';
 
 const CartPage = () => {
   return (
-    <main className="cart-page">
+    <main className={styles.cartPage}>
       <h1>Корзина</h1>
     </main>
   );

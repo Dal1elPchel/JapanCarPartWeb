@@ -1,10 +1,9 @@
-import './Header.scss';
-
 import { Heart, Settings, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import { IconCounter, SearchInput } from '../../../Shared/UI/index.ts';
+import { IconCounter, SearchInput } from '@/Shared/UI/index.ts';
 import { NavItem } from '../NavItem/index.ts';
+import styles from './Header.module.scss';
 
 interface HeaderProps {
   activeNav?: 'home' | 'contacts';
@@ -28,14 +27,14 @@ const Header = ({
   onCartClick,
 }: HeaderProps) => {
   return (
-    <header className="app-header">
-      <div className="app-header__inner">
-        <Link className="app-header__brand" to="/" aria-label="RigthWheel — главная">
+    <header className={styles.appHeader}>
+      <div className={styles.appHeaderInner}>
+        <Link className={styles.appHeaderBrand} to="/" aria-label="RightWheel — главная">
           <Settings aria-hidden="true" />
-          <span>RigthWheel</span>
+          <span>RightWheel</span>
         </Link>
 
-        <nav className="app-header__navigation" aria-label="Основная навигация">
+        <nav className={styles.appHeaderNavigation} aria-label="Основная навигация">
           <NavItem active={activeNav === 'home'} onClick={onHomeClick}>
             Главная
           </NavItem>
@@ -45,12 +44,12 @@ const Header = ({
         </nav>
 
         <SearchInput
-          className="app-header__search"
+          className={styles.appHeaderSearch}
           placeholder="Поиск по названию, артикулу..."
           onSearch={onSearch}
         />
 
-        <div className="app-header__actions">
+        <div className={styles.appHeaderActions}>
           <IconCounter
             icon={<Heart aria-hidden="true" />}
             aria-label="Избранное"

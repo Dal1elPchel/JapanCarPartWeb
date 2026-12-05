@@ -40,10 +40,136 @@
   stroke-width: 1.8;
 }
 
+.filtersSidebarAccordionButton {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  margin: calc(-1 * var(--space-1));
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.filtersSidebarAccordionButton:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-accent);
+}
+
+.filtersSidebarAccordionButton:active {
+  background: var(--color-surface);
+}
+
+.filtersSidebarAccordionButton:focus-visible {
+  outline: 2px solid var(--color-focus-glow);
+  outline-offset: 2px;
+}
+
+.filtersSidebarAccordionButton > svg:first-child {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--color-back);
+  stroke-width: 1.8;
+  transition: color 180ms ease;
+}
+
+.filtersSidebarAccordionButton:hover > svg:first-child {
+  color: var(--color-accent);
+}
+
+.filtersSidebarAccordionIcon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--color-text-muted);
+  transition:
+    transform 220ms ease,
+    color 180ms ease;
+}
+
+.filtersSidebarAccordionIconExpanded {
+  transform: rotate(180deg);
+}
+
+.filtersSidebarAccordionButton:hover .filtersSidebarAccordionIcon {
+  color: var(--color-accent);
+}
+
+.filtersSidebarAccordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms ease,
+    opacity 180ms ease;
+}
+
+.filtersSidebarAccordionExpanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.filtersSidebarAccordionContent {
+  min-height: 0;
+  overflow: hidden;
+  transform: translateY(-4px);
+  transition: transform 240ms ease;
+}
+
+.filtersSidebarAccordionExpanded .filtersSidebarAccordionContent {
+  transform: translateY(0);
+}
+
 .filtersSidebarFields,
 .filtersSidebarCategories {
   display: grid;
   gap: var(--space-3);
+}
+
+.filtersSidebarCategory {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.filtersSidebarSubcategories {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-4);
+  margin-left: var(--space-2);
+  border-left: 1px solid var(--color-border);
+}
+
+.filtersSidebarStatus {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.filtersSidebarClearCategories {
+  min-height: 34px;
+  justify-self: start;
+  padding: 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.filtersSidebarClearButton {
+  width: 100%;
+}
+
+.filtersSidebarClearButton svg {
+  width: 16px;
+  height: 16px;
 }
 
 .filtersSidebarPriceFields {
@@ -52,7 +178,7 @@
   gap: var(--space-2);
 }
 
-.filtersSidebarPriceFields :global(.ui-field--text) {
+.filtersSidebarPriceField {
   gap: var(--space-1);
 }
 
@@ -134,5 +260,14 @@
 @media (max-width: 760px) {
   .filtersSidebar {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filtersSidebarAccordionButton,
+  .filtersSidebarAccordionIcon,
+  .filtersSidebarAccordion,
+  .filtersSidebarAccordionContent {
+    transition-duration: 0.01ms;
   }
 }

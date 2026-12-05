@@ -1,6 +1,5 @@
-import './IconCounter.scss';
-
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import styles from './IconCounter.module.scss';
 
 interface IconCounterProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: ReactNode;
@@ -19,7 +18,7 @@ const IconCounter = ({
 }: IconCounterProps) => {
   return (
     <button
-      className={`ui-icon-counter${active ? ' is-active' : ''} ${className}`}
+      className={`${styles.iconCounter} ${active ? styles.active : ''} ${className}`}
       type="button"
       aria-label={label}
       aria-pressed={active === undefined ? undefined : active}

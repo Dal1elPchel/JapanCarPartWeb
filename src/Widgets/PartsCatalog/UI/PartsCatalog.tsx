@@ -1,33 +1,33 @@
-import './PartsCatalog.scss';
-
 import { useState } from 'react';
 
-import { ProductTable } from '../../../Features/ProductTable/index.ts';
-import { SearchInput, Select } from '../../../Shared/UI/index.ts';
+import { ProductTable } from '@/Features/ProductTable/index.ts';
+import { SearchInput, Select } from '@/Shared/UI/index.ts';
+import styles from './PartsCatalog.module.scss';
 
 const PartsCatalog = () => {
   const [pageSize, setPageSize] = useState('15');
 
   return (
-    <section className="parts-catalog" aria-labelledby="parts-catalog-title">
-      <div className="parts-catalog__toolbar">
+    <section className={styles.partsCatalog} aria-labelledby="parts-catalog-title">
+      <div className={styles.partsCatalogToolbar}>
         <h1 id="parts-catalog-title">Каталог запчастей</h1>
 
-        <div className="parts-catalog__controls">
+        <div className={styles.partsCatalogControls}>
           <SearchInput
-            className="parts-catalog__search"
+            className={styles.partsCatalogSearch}
             placeholder="Поиск по названию, артикулу..."
           />
 
-          <div className="parts-catalog__page-size">
+          <div className={styles.partsCatalogPageSize}>
             <span>На странице:</span>
             <Select
+              className={styles.partsCatalogSelect}
               aria-label="Карточек на странице"
               value={pageSize}
               onChange={(event) => setPageSize(event.target.value)}
               options={[
-                { value: '15', label: '15' },
-                { value: '25', label: '25' },
+                { value: '20', label: '20' },
+                { value: '30', label: '30' },
                 { value: '40', label: '40' },
                 { value: '50', label: '50' },
               ]}
@@ -36,7 +36,7 @@ const PartsCatalog = () => {
         </div>
       </div>
 
-      <div className="parts-catalog__content">
+      <div className={styles.partsCatalogContent}>
         <ProductTable />
       </div>
     </section>

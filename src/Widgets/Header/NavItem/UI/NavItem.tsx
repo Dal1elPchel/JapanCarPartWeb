@@ -1,6 +1,5 @@
-import './NavItem.scss';
-
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import styles from './NavItem.module.scss';
 
 interface NavItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean;
@@ -10,7 +9,7 @@ interface NavItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const NavItem = ({ active = false, children, className = '', ...props }: NavItemProps) => {
   return (
     <button
-      className={`header-nav-item${active ? ' is-active' : ''} ${className}`}
+      className={`${styles.navItem} ${active ? styles.active : ''} ${className}`}
       type="button"
       aria-current={active ? 'page' : undefined}
       {...props}
