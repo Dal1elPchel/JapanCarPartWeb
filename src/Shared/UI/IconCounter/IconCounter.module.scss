@@ -1,0 +1,64 @@
+.iconCounter {
+  position: relative;
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-icon);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.iconCounter:hover {
+  transform: translateY(-2px);
+  background: var(--color-surface-raised);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.iconCounter:active {
+  transform: translateY(0) scale(0.9);
+}
+
+.active {
+  background: var(--color-surface-raised);
+  color: var(--color-accent-hover);
+}
+
+.iconCounter:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.iconCounter svg {
+  width: 23px;
+  height: 23px;
+}
+
+.iconCounter > span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 2px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: white;
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.iconCounter:active > span {
+  transform: scale(0.88);
+}

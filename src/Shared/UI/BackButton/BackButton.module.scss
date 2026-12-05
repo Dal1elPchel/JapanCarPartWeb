@@ -1,0 +1,39 @@
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-back);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.backButton:hover {
+  color: var(--color-back-hover);
+  transform: translateX(-2px);
+}
+
+.backButton:active {
+  transform: translateX(-4px) scale(0.98);
+}
+
+.backButton:disabled:hover,
+.backButton:disabled:active {
+  transform: none;
+}
+
+.backButton svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.backButton:hover svg {
+  transform: translateX(-2px);
+}

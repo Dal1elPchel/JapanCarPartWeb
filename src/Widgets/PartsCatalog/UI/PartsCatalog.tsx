@@ -5,7 +5,7 @@ import { SearchInput, Select } from '@/Shared/UI/index.ts';
 import styles from './PartsCatalog.module.scss';
 
 const PartsCatalog = () => {
-  const [pageSize, setPageSize] = useState('15');
+  const [pageSize, setPageSize] = useState(20);
 
   return (
     <section className={styles.partsCatalog} aria-labelledby="parts-catalog-title">
@@ -23,8 +23,8 @@ const PartsCatalog = () => {
             <Select
               className={styles.partsCatalogSelect}
               aria-label="Карточек на странице"
-              value={pageSize}
-              onChange={(event) => setPageSize(event.target.value)}
+              value={String(pageSize)}
+              onChange={(event) => setPageSize(Number(event.target.value))}
               options={[
                 { value: '20', label: '20' },
                 { value: '30', label: '30' },
@@ -37,7 +37,7 @@ const PartsCatalog = () => {
       </div>
 
       <div className={styles.partsCatalogContent}>
-        <ProductTable />
+        <ProductTable pageSize={pageSize} />
       </div>
     </section>
   );

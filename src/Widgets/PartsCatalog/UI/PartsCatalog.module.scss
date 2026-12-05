@@ -1,0 +1,89 @@
+.partsCatalog {
+  min-width: 0;
+  padding-top: var(--space-2);
+}
+
+.partsCatalogToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.partsCatalogToolbar h1 {
+  flex: 0 0 auto;
+  color: var(--color-text);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.partsCatalogControls {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.partsCatalogControls .partsCatalogSearch {
+  width: 310px;
+  max-width: 100%;
+  flex: 0 1 310px;
+}
+
+.partsCatalogPageSize {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.partsCatalogPageSize > span {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.partsCatalogSelect {
+  width: 118px;
+}
+
+.partsCatalogSelect select {
+  min-height: 42px;
+  font-size: 13px;
+}
+
+.partsCatalogContent {
+  min-height: 480px;
+}
+
+@media (max-width: 1050px) {
+  .partsCatalogToolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .partsCatalogControls {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .partsCatalogControls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .partsCatalogControls .partsCatalogSearch {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .partsCatalogPageSize {
+    align-self: flex-start;
+  }
+}

@@ -1,0 +1,67 @@
+.quantity {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.quantity:not(.disabled):hover {
+  border-color: var(--color-control-hover-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.quantity button {
+  width: 36px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 19px;
+  cursor: pointer;
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.quantity button:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.quantity button:not(:disabled):active {
+  transform: scale(0.84);
+}
+
+.quantity button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.quantity button svg {
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  stroke-width: 1.8;
+}
+
+.disabled {
+  border-color: var(--color-border);
+  background: var(--color-input);
+}
+
+.disabled output {
+  color: var(--color-disabled);
+}
+
+.quantity output {
+  min-width: 20px;
+  text-align: center;
+  font-size: 14px;
+}
