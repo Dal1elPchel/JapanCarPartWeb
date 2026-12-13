@@ -13,6 +13,7 @@ interface ProductCartStore {
     deleteFromCart: (id: number) => void;
     toggleSelected: (id: number) => void;
     deleteAllCart: () => void;
+    deleteAllSelected: () => void;
 }
 
 export const cartStore = create<ProductCartStore>((set) =>({
@@ -41,4 +42,8 @@ export const cartStore = create<ProductCartStore>((set) =>({
     })),
 
     deleteAllCart: () => set({initialData: []}),
+
+    deleteAllSelected: () => set((state) => ({
+        initialData: state.initialData.filter((item) => !item.isSelected),
+    })),
 }));

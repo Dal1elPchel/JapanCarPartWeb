@@ -1,10 +1,21 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useQueries } from '@tanstack/react-query';
-import { AlertCircle, ImageOff, LoaderCircle, Phone, Send, UserRound, X } from 'lucide-react';
+import {
+  AlertCircle,
+  CarFront,
+  Check,
+  ImageOff,
+  LoaderCircle,
+  Phone,
+  Send,
+  UserRound,
+  X,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import { cartStore } from '@/Entities/CartProduct/model/CartStore.ts';
+import { useAddOrder } from '@/Entities/Order/model/orderQuery.ts';
 import { getProductByIdQueryOptions } from '@/Entities/Product/index.ts';
 import { BackButton, Button, TextField } from '@/Shared/UI/index.ts';
 import styles from './OrderPage.module.scss';
@@ -13,7 +24,9 @@ const OrderPage = () => {
   const navigate = useNavigate();
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
+  const [vin, setVin] = useState('');
   const [submitAttempted, setSubmitAttempted] = useState(false);
+  const addOrderMutation = useAddOrder();
   const cartItems = cartStore((state) => state.initialData);
   const toggleSelected = cartStore((state) => state.toggleSelected);
   const selectedItems = cartItems.filter((item) => item.isSelected);
@@ -34,7 +47,38 @@ const OrderPage = () => {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitAttempted(true);
+
+    if (!fullName.trim() || !phone.trim()) {
+      return;
+    }
+
+    addOrderMutation.mutate({
+      clientName: fullName.trim(),
+      clientPhoneNumber: phone.trim(),
+      items: selectedItems.map(({ id, quantity }) => ({
+        partId: id,
+        partQuantity: quantity,
+      })),
+      ...(vin.trim() ? { vin: vin.trim() } : {}),
+    });
   };
+
+  if (addOrderMutation.isSuccess) {
+    return (
+      <main className={`${styles.orderPage} ${styles.successPage}`}>
+        <section className={styles.successState} aria-live="polite">
+          <div className={styles.successIcon}>
+            <Check aria-hidden="true" />
+          </div>
+          <h1>Заявка успешно отправлена!</h1>
+          <p>Связаться с продавцом можно по телефону: {phone}</p>
+          <Button accent type="button" onClick={() => navigate('/')}>
+            Вернуться в каталог
+          </Button>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className={styles.orderPage}>
@@ -95,6 +139,16 @@ const OrderPage = () => {
                     Это поле обязательно
                   </p>
                 )}
+              </div>
+              <div className={styles.contactField}>
+                <CarFront aria-hidden="true" />
+                <TextField
+                  label="VIN (необязательно)"
+                  name="vin"
+                  placeholder="Введите VIN автомобиля"
+                  value={vin}
+                  onChange={(event) => setVin(event.currentTarget.value)}
+                />
               </div>
             </form>
           </section>
@@ -164,10 +218,16 @@ const OrderPage = () => {
               accent
               type="submit"
               form="order-contact-form"
+              disabled={addOrderMutation.isPending}
               icon={<Send aria-hidden="true" />}
             >
-              Отправить заявку
+              {addOrderMutation.isPending ? 'Отправляем заявку...' : 'Отправить заявку'}
             </Button>
+            {addOrderMutation.isError && (
+              <p className={styles.submitError} role="alert">
+                Не удалось отправить заявку. Попробуйте ещё раз.
+              </p>
+            )}
           </section>
         </div>
       )}

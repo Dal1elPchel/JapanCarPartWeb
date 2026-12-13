@@ -22,7 +22,7 @@
 .orderLayout {
   display: grid;
   grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: var(--space-4);
 }
 
@@ -231,6 +231,11 @@
   width: 100%;
 }
 
+.submitError {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+
 .submitButton svg {
   width: var(--size-icon-small);
   height: var(--size-icon-small);
@@ -260,6 +265,50 @@
 .emptyState p {
   max-width: 380px;
   font-size: var(--font-size-sm);
+}
+
+.successPage {
+  align-content: center;
+  justify-items: center;
+}
+
+.successState {
+  display: grid;
+  max-width: 520px;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.successIcon {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: var(--border-width-strong) solid var(--color-success);
+  border-radius: 50%;
+  color: var(--color-success);
+}
+
+.successIcon svg {
+  width: var(--size-large-icon);
+  height: var(--size-large-icon);
+  stroke-width: 2;
+}
+
+.successState h1 {
+  color: var(--color-text);
+  font-size: var(--font-size-heading);
+  line-height: 1.15;
+}
+
+.successState p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body);
+}
+
+.successState button {
+  margin-top: var(--space-2);
 }
 
 @keyframes order-loading {
