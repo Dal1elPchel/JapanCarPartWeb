@@ -5,11 +5,11 @@
   background: transparent;
   color: var(--color-text-secondary);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--font-size-body);
   cursor: pointer;
   transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
+    color var(--motion-standard) ease,
+    background-color var(--motion-standard) ease;
 }
 
 .navItem::after {
@@ -18,11 +18,11 @@
   bottom: 0;
   left: var(--space-3);
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-2xs);
   background: var(--color-accent);
   content: '';
   transform: scaleX(0);
-  transition: transform 0.2s ease;
+  transition: transform var(--motion-standard) ease;
 }
 
 .navItem:hover {
@@ -39,5 +39,5 @@
 }
 
 .navItem:active {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--color-nav-pressed);
 }

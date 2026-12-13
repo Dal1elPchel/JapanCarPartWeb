@@ -32,7 +32,25 @@
   --color-back-hover: #bdcaff;
   --color-focus-ring: rgba(190, 199, 224, 0.28);
   --color-focus-glow: rgba(190, 199, 224, 0.1);
+  --color-focus-border: rgba(190, 199, 224, 0.42);
+  --color-accent-glow: rgba(77, 117, 255, 0.12);
+  --color-success: #43bd7b;
+  --color-on-accent: #fff;
+  --color-header-overlay: rgba(16, 18, 26, 0.88);
+  --color-control-pressed: rgba(255, 255, 255, 0.08);
+  --color-nav-pressed: rgba(255, 255, 255, 0.04);
+  --color-accent-shadow: rgba(53, 101, 246, 0.3);
   --color-disabled: #777d8e;
+
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-control: 13px;
+  --font-size-body: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-stepper: 19px;
+  --font-size-title: 24px;
+  --font-size-heading: 32px;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -45,13 +63,44 @@
   --space-control-x: 12px;
   --space-button-x: 18px;
 
+  --motion-fast: 110ms;
+  --motion-press: 70ms;
+  --motion-standard: 200ms;
+  --motion-hover: 180ms;
+  --motion-quick: 160ms;
+  --motion-shift: 220ms;
+  --motion-expand: 240ms;
+  --motion-slow: 400ms;
+  --motion-spinner: 1.2s;
+  --motion-reduced: 0.01ms;
+
+  --size-control: 42px;
+  --size-select-control: 46px;
+  --size-quantity-control: 40px;
+  --size-icon-counter: 44px;
+  --size-icon-small: 16px;
+  --size-icon-medium: 18px;
+  --size-icon-large: 20px;
+  --size-choice-check: 12px;
+  --size-radio-dot: 8px;
+  --size-pagination-button: 40px;
+  --size-scroll-button: 52px;
+  --size-state-icon: 52px;
+  --size-large-icon: 44px;
+  --ease-interactive: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-control-hover: 0 5px 16px rgba(0, 0, 0, 0.18);
+
   --radius-sm: 4px;
+  --radius-2xs: 2px;
   --radius-md: 9px;
   --radius-lg: 10px;
   --radius-xl: 16px;
   --sidebar-width: 256px;
   --content-width: 1440px;
   --header-height: 76px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --outline-width: 2px;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -80,7 +129,7 @@ body {
   background: var(--color-page);
   color: var(--color-text);
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
 }
 
@@ -99,7 +148,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
+  outline: var(--outline-width) solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 

@@ -9,18 +9,19 @@
   font: inherit;
   cursor: pointer;
   transition:
-    color 0.2s ease,
-    transform 0.2s ease,
-    opacity 0.2s ease;
+    color var(--motion-fast) ease-out,
+    transform var(--motion-fast) ease-out,
+    opacity var(--motion-fast) ease-out;
 }
 
 .backButton:hover {
-  color: var(--color-back-hover);
-  transform: translateX(-2px);
+  color: var(--color-text);
+  transform: translateY(-2px);
 }
 
 .backButton:active {
-  transform: translateX(-4px) scale(0.98);
+  transform: translateY(0) scale(0.94);
+  transition-duration: var(--motion-press);
 }
 
 .backButton:disabled:hover,
@@ -29,11 +30,11 @@
 }
 
 .backButton svg {
-  width: 18px;
-  height: 18px;
-  transition: transform 0.2s ease;
+  width: var(--size-icon-medium);
+  height: var(--size-icon-medium);
+  transition: transform var(--motion-fast) ease-out;
 }
 
 .backButton:hover svg {
-  transform: translateX(-2px);
+  transform: translateX(-1px);
 }

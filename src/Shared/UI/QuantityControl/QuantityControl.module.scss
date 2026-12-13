@@ -1,14 +1,14 @@
 .quantity {
   display: inline-flex;
-  height: 40px;
+  height: var(--size-quantity-control);
   align-items: center;
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface-raised);
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    opacity 0.2s ease;
+    border-color var(--motion-standard) ease,
+    box-shadow var(--motion-standard) ease,
+    opacity var(--motion-standard) ease;
 }
 
 .quantity:not(.disabled):hover {
@@ -22,17 +22,17 @@
   border: 0;
   background: transparent;
   color: var(--color-text);
-  font-size: 19px;
+  font-size: var(--font-size-stepper);
   cursor: pointer;
   transition:
-    color 0.16s ease,
-    background-color 0.16s ease,
-    transform 0.16s ease;
+    color var(--motion-quick) ease,
+    background-color var(--motion-quick) ease,
+    transform var(--motion-quick) ease;
 }
 
 .quantity button:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
+  background: var(--color-control-pressed);
+  color: var(--color-on-accent);
 }
 
 .quantity button:not(:disabled):active {
@@ -45,8 +45,8 @@
 }
 
 .quantity button svg {
-  width: 16px;
-  height: 16px;
+  width: var(--size-icon-small);
+  height: var(--size-icon-small);
   margin: auto;
   stroke-width: 1.8;
 }
@@ -61,7 +61,7 @@
 }
 
 .quantity output {
-  min-width: 20px;
+  min-width: var(--size-icon-large);
   text-align: center;
-  font-size: 14px;
+  font-size: var(--font-size-body);
 }

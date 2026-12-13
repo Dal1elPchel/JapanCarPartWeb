@@ -3,8 +3,8 @@
   z-index: 20;
   top: 0;
   width: 100%;
-  border-bottom: 1px solid var(--color-panel-border);
-  background: rgba(16, 18, 26, 0.88);
+  border-bottom: var(--border-width) solid var(--color-panel-border);
+  background: var(--color-header-overlay);
   backdrop-filter: blur(18px);
 }
 
@@ -13,7 +13,7 @@
   min-height: var(--header-height);
   align-items: center;
   gap: clamp(var(--space-4), 3vw, var(--space-8));
-  max-width: 1440px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 0 clamp(var(--space-4), 3vw, var(--space-8));
 }
@@ -24,10 +24,10 @@
   align-items: center;
   gap: var(--space-2);
   color: var(--color-text);
-  font-size: 18px;
+  font-size: var(--font-size-lg);
   font-weight: 700;
   letter-spacing: -0.03em;
-  transition: color 0.2s ease;
+  transition: color var(--motion-standard) ease;
 }
 
 .appHeaderBrand:hover {
@@ -39,7 +39,7 @@
   height: 28px;
   color: var(--color-accent-hover);
   stroke-width: 2.4;
-  transition: transform 0.4s ease;
+  transition: transform var(--motion-slow) ease;
 }
 
 .appHeaderBrand:hover svg {

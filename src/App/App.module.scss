@@ -12,15 +12,15 @@
 }
 
 .stateIcon {
-  width: 52px;
-  height: 52px;
+  width: var(--size-state-icon);
+  height: var(--size-state-icon);
   margin-bottom: var(--space-2);
   color: var(--color-accent-hover);
   stroke-width: 1.6;
 }
 
 .loadingIcon {
-  animation: spin 1.2s linear infinite;
+  animation: spin var(--motion-spinner) linear infinite;
 }
 
 .stateTitle {

@@ -9,8 +9,10 @@ export interface RequestParams {
   Name?: string;
   Model?: string;
   Brand?: string;
-  CategoryId?: number;
+  CategoryIds?: number[];
   SortType?: SortType;
+  MinPrice?: number;
+  MaxPrice?: number;
 }
 
 export const getAllProducts = (params?: RequestParams) => {
@@ -18,7 +20,17 @@ export const getAllProducts = (params?: RequestParams) => {
     return HttpClient.get<{ items: Product[]; total: number }>('api/parts');
   }
 
-  const { Page = 1, PageSize = 100, Name, Model, Brand, CategoryId, SortType } = params;
+  const {
+    Page = 1,
+    PageSize = 100,
+    Name,
+    Model,
+    Brand,
+    CategoryIds,
+    SortType,
+    MinPrice,
+    MaxPrice,
+  } = params;
 
   return HttpClient.get<{ items: Product[]; total: number }>('api/parts', {
     Page,
@@ -26,8 +38,10 @@ export const getAllProducts = (params?: RequestParams) => {
     ...(Name !== undefined ? { Name } : {}),
     ...(Model !== undefined ? { Model } : {}),
     ...(Brand !== undefined ? { Brand } : {}),
-    ...(CategoryId !== undefined ? { CategoryId } : {}),
+    ...(CategoryIds && CategoryIds.length > 0 ? { CategoryIds } : {}),
     ...(SortType !== undefined ? { SortType } : {}),
+    ...(MinPrice !== undefined ? { MinPrice } : {}),
+    ...(MaxPrice !== undefined ? { MaxPrice } : {}),
   });
 };
 

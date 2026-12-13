@@ -1,13 +1,13 @@
 import { Heart, Settings, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+import { cartStore } from '@/Entities/CartProduct/model/CartStore.ts';
 import { IconCounter, SearchInput } from '@/Shared/UI/index.ts';
 import { NavItem } from '../NavItem/index.ts';
 import styles from './Header.module.scss';
 
 interface HeaderProps {
   activeNav?: 'home' | 'contacts';
-  cartCount?: number;
   favoritesActive?: boolean;
   searchName: string;
   onHomeClick?: () => void;
@@ -19,7 +19,6 @@ interface HeaderProps {
 
 const Header = ({
   activeNav,
-  cartCount,
   favoritesActive = false,
   searchName,
   onHomeClick,
@@ -28,6 +27,10 @@ const Header = ({
   onFavoritesClick,
   onCartClick,
 }: HeaderProps) => {
+  const cartCount = cartStore((state) =>
+    state.initialData.reduce((total, item) => total + item.quantity, 0),
+  );
+
   return (
     <header className={styles.appHeader}>
       <div className={styles.appHeaderInner}>
@@ -61,7 +64,7 @@ const Header = ({
           />
           <IconCounter
             icon={<ShoppingCart aria-hidden="true" />}
-            count={cartCount}
+            count={cartCount > 0 ? cartCount : undefined}
             aria-label="Корзина"
             onClick={onCartClick}
           />

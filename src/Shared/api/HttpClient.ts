@@ -17,13 +17,19 @@ export default class HttpClient {
 
   static get<T = unknown>(
     endPoint: string,
-    params?: Record<string, string | number | boolean>,
+    params?: Record<string, string | number | boolean | (string | number | boolean)[]>,
   ): Promise<T> {
-    const query = params
-      ? `?${new URLSearchParams(
-          Object.entries(params).map(([key, value]) => [key, String(value)]),
-        )}`
-      : '';
+    const searchParams = new URLSearchParams();
+
+    Object.entries(params ?? {}).forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        value.forEach((item) => searchParams.append(key, String(item)));
+      } else {
+        searchParams.append(key, String(value));
+      }
+    });
+
+    const query = searchParams.size > 0 ? `?${searchParams.toString()}` : '';
 
     return this.request<T>(`${this.url(endPoint)}${query}`);
   }

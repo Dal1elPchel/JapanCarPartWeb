@@ -1,19 +1,19 @@
 .search {
   display: flex;
   width: min(100%, 320px);
-  min-height: 42px;
+  min-height: var(--size-control);
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--space-control-x);
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-input);
   color: var(--color-search-icon);
   box-shadow: 0 0 0 0 transparent;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color var(--motion-standard) ease,
+    background-color var(--motion-standard) ease,
+    box-shadow var(--motion-standard) ease;
 }
 
 .search:hover:not(.disabled) {
@@ -22,7 +22,7 @@
 }
 
 .search:focus-within {
-  border-color: rgba(190, 199, 224, 0.42);
+  border-color: var(--color-focus-border);
   background: var(--color-surface);
   box-shadow:
     0 0 0 3px var(--color-focus-glow),
@@ -39,8 +39,8 @@
 }
 
 .search > svg {
-  width: 18px;
-  height: 18px;
+  width: var(--size-icon-medium);
+  height: var(--size-icon-medium);
   flex: 0 0 auto;
   stroke-width: 1.8;
 }

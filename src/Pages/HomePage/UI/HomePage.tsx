@@ -3,6 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { useGetAllProducts } from '@/Entities/Product/index.ts';
 import { useFilterStore } from '@/Widgets/aside/model/filterStore.ts';
+import { MAX_PRICE } from '@/Widgets/aside/model/types.ts';
 import { Aside } from '@/Widgets/aside/index.ts';
 import { PartsCatalog } from '@/Widgets/PartsCatalog/index.ts';
 import styles from './HomePage.module.scss';
@@ -44,9 +45,9 @@ const HomePage = () => {
     PageSize: pageSize,
     ...(filters.selectedBrand ? { Brand: filters.selectedBrand } : {}),
     ...(filters.selectedModel ? { Model: filters.selectedModel } : {}),
-    ...(filters.selectedCategories[0] !== undefined
-      ? { CategoryId: filters.selectedCategories[0] }
-      : {}),
+    ...(filters.selectedCategories.length > 0 ? { CategoryIds: filters.selectedCategories } : {}),
+    ...(filters.price.min > 0 ? { MinPrice: filters.price.min } : {}),
+    ...(filters.price.max < MAX_PRICE ? { MaxPrice: filters.price.max } : {}),
     ...(debouncedSearch ? { Name: debouncedSearch } : {}),
   };
   const productQuery = useGetAllProducts(requestParams);
